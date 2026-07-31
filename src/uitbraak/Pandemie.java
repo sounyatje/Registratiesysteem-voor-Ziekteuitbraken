@@ -1,5 +1,7 @@
 package uitbraak;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Map;
 import java.util.HashMap;
 
@@ -29,9 +31,14 @@ public class Pandemie implements Meldbaar{
         return totaal;
     }
 
+    public ArrayList <BacterieleUitbraak> geefGesorteerdeUitbraken(){
+        ArrayList <BacterieleUitbraak> lijst = new ArrayList<>(uitbraken.keySet());
+        Collections.sort(lijst);
+        return lijst;
+    }
+
     @Override
     public void stuurAlert(){
-
     }
 
 }

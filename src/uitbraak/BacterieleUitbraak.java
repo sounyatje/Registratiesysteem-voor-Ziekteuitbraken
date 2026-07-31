@@ -1,6 +1,6 @@
 package uitbraak;
 
-public class BacterieleUitbraak extends Uitbraak{
+public class BacterieleUitbraak extends Uitbraak implements Comparable <BacterieleUitbraak>{
     private int gemiddeldeIncubatieTijd;
 
     public BacterieleUitbraak(String indentificatieCode, int aantalGeregistreerdePatienten, int gemiddeldeIncubatieTijd) {
@@ -11,4 +11,8 @@ public class BacterieleUitbraak extends Uitbraak{
     public int getGemiddeldeIncubatieTijd() {
         return gemiddeldeIncubatieTijd;
     }
+  @Override
+    public int compareTo (BacterieleUitbraak other){
+        return this.getGemiddeldeIncubatieTijd() - other.getGemiddeldeIncubatieTijd();
+  }
 }
