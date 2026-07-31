@@ -10,5 +10,7 @@ public class Main {
         System.out.println(viraal1.getIdentificatieCode() + " - "
                 + viraal1.getAantalGeregistreerdePatienten() + " - "
                 + viraal1.getTransmissietype());
+
     }
+
 }
