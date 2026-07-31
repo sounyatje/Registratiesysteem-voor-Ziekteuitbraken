@@ -1,4 +1,4 @@
-package outbreak;
+package uitbraak;
 import java.util.Objects;
 
 public abstract class Uitbraak {
