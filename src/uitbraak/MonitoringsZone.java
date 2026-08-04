@@ -1,8 +1,12 @@
 package uitbraak;
 
 import java.util.ArrayList;
+import java.io.Serializable;
+import java.io.FileOutputStream;
+import java.io.ObjectOutputStream;
+import java.io.IOException;
 
-public class MonitoringsZone {
+public class MonitoringsZone implements Serializable {
     private String zonecode;
     private String naam;
     private ArrayList <Uitbraak> uitbraken;
@@ -33,5 +37,18 @@ public class MonitoringsZone {
            }
        }
         throw new UitbraakNietGevondenException("Geen uitbraak gevonden met code: " + identificatieCode);
+    }
+
+    public void archiveerZoneData (){
+        try {
+            FileOutputStream fileOut = new FileOutputStream(zonecode + ".ser");
+            ObjectOutputStream out = new ObjectOutputStream(fileOut);
+            out.writeObject(this);
+            out.close();
+            fileOut.close();
+            System.out.println("zone opgeslagen in: " + zonecode + ".ser");
+        } catch (IOException e) {
+            System.out.println("fout bij het opslaan: " + e.getMessage());
+        }
     }
 }

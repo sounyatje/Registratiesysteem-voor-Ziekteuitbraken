@@ -1,7 +1,8 @@
 package uitbraak;
 import java.util.Objects;
+import java.io.Serializable;
 
-public abstract class Uitbraak {
+public abstract class Uitbraak implements Serializable {
     private String identificatieCode;  //L'attribut : une donnée qui appartient à L'OBJET, en permanence
     private int aantalGeregistreerdePatienten;
 
@@ -18,6 +19,7 @@ public abstract class Uitbraak {
     public int getAantalGeregistreerdePatienten() {
         return aantalGeregistreerdePatienten;
     }
+
 
     @Override
     public boolean equals(Object obj) {
