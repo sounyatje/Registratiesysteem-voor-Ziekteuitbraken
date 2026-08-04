@@ -25,4 +25,13 @@ public class MonitoringsZone {
     public String getNaam (){
         return naam;
     }
+
+    public int geefPatientenPerUitbraak(String identificatieCode)throws UitbraakNietGevondenException {
+       for(Uitbraak uitbraak: uitbraken){
+           if (uitbraak.getIdentificatieCode().equals(identificatieCode)){
+               return uitbraak.getAantalGeregistreerdePatienten();
+           }
+       }
+        throw new UitbraakNietGevondenException("Geen uitbraak gevonden met code: " + identificatieCode);
+    }
 }
