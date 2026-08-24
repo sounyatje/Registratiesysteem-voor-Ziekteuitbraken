@@ -13,14 +13,19 @@ public class Main {
                 + viraal1.getAantalGeregistreerdePatienten() + " - "
                 + viraal1.getTransmissietype());
 
-       Pandemie pandemie = new Pandemie ();
-       pandemie.getUitbraken().put(bacterieel1, "sciensano");
-       pandemie.getUitbraken().put(bacterieel2, "zorg en gezondheid");
-       System.out.println("totaal aantal patienten: " + pandemie.berekenTotaalAantalPatienten());
-       ArrayList <BacterieleUitbraak> gesorteerd = pandemie.geefGesorteerdeUitbraken();
-       for(BacterieleUitbraak b : gesorteerd){
-           System.out.println(b.getIdentificatieCode() + " - incubatie: " + b.getGemiddeldeIncubatieTijd());
-       }
+       Pandemie pandemie1 = new Pandemie ();
+       pandemie1.getUitbraken().put(bacterieel1, "sciensano");
+       pandemie1.getUitbraken().put(bacterieel2, "zorg en gezondheid");
+
+        System.out.println("totaal aantal patienten: " + pandemie1.berekenTotaalAantalPatienten());
+
+        ArrayList<BacterieleUitbraak> gesorteerd = pandemie1.geefGesorteerdeUitbraken();
+        for (BacterieleUitbraak b : gesorteerd) {
+            System.out.println(b.getIdentificatieCode() + " - incubatie: " + b.getGemiddeldeIncubatieTijd());
+        }
+
+
+
     }
 
 }
