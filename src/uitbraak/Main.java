@@ -20,8 +20,8 @@ public class Main {
         System.out.println("totaal aantal patienten: " + pandemie1.berekenTotaalAantalPatienten());
 
         ArrayList<BacterieleUitbraak> gesorteerd = pandemie1.geefGesorteerdeUitbraken();
-        for (BacterieleUitbraak b : gesorteerd) {
-            System.out.println(b.getIdentificatieCode() + " - incubatie: " + b.getGemiddeldeIncubatieTijd());
+        for (BacterieleUitbraak uitbraak : gesorteerd) {
+            System.out.println(uitbraak.getIdentificatieCode() + " - incubatie: " + uitbraak.getGemiddeldeIncubatieTijd());
         }
 
 
